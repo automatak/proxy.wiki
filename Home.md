@@ -19,4 +19,4 @@ After initialization, user code (in this case the proxy) [creates](https://githu
 
 Once the buffer has been filled by the operating system, the proxy invokes the [feed](https://github.com/pesco/dnp3/blob/fcd9b96fe45d9e123733bd46f5e4c73f55b03b7f/include/dnp3hammer.h#L567) function on the stream processor, which triggers a set of [callback functions](https://github.com/pesco/dnp3/blob/fcd9b96fe45d9e123733bd46f5e4c73f55b03b7f/include/dnp3hammer.h#L571) depending on the input data. The proxy module will need permissions to be able to read the data in these callbacks, but should not be able to write to it.
 
-** Sven: Can you provide a description of the buffers in these callbacks and how these might be differentiated from the dirty input buffer? **
+**Sven: Can you provide a description of the buffers in these callbacks and how these might be differentiated from the dirty input buffer?**
