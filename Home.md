@@ -26,3 +26,12 @@ Once the buffer has been filled by the operating system, the proxy invokes the [
 The proxy merely coordinates system calls (read/write) on behalf of the active parser plugin (null or dnp3). It should not be able to read or write to the dirty heap. The proxy needs permission to read from "clean heap" (TBD what this actually means since there is no separate heap ATM) for the purposes of logging. The proxy currently logs C-strings ([example](https://github.com/automatak/proxy/blob/master/lib/src/dnp3cpp/DNP3Parser.cpp#L102)) that are allocated inside the dnp3hammer library itself and then frees them. 
 
 **ALL: The heap allocated strings for the pretty-printing API will need read permission from inside the proxy**
+
+## proxyd
+
+The entry point initializes the logging subsystem and injects the selected parser into the proxy library. 
+
+The following things can be changed if they create problems for elfbac integration:
+
+1) We can ditch the logging library if required and just use std::err or a simple callback.
+2) We can integrate all of the libproxy and proxyd stuff together if it makes things simpler.
