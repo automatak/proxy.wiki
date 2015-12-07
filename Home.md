@@ -33,5 +33,5 @@ The entry point initializes the logging subsystem and injects the selected parse
 
 The following things can be changed if they create problems for elfbac integration:
 
-1) We can ditch the logging library if required and just use std::err or a simple callback.
-2) We can integrate all of the libproxy and proxyd stuff together if it makes things simpler.
+1. We can ditch the logging library if required and just use std::err or a simple callback.
+2. We can integrate all of the libproxy and proxyd stuff together if it makes things simpler.
