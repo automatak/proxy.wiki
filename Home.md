@@ -35,3 +35,37 @@ The following things can be changed if they create problems for elfbac integrati
 
 1. We can ditch the logging library if required and just use std::err or a simple callback.
 2. We can integrate all of the libproxy and proxyd stuff together if it makes things simpler.
+
+
+# Overview of allocated objects
+
+* Quasistatic objects
+  * `HParser`s mainly
+  * allocated during initialization by libhammer via combinator calls from libdnp3hammer
+* Input buffer
+  * contains raw bytes read from the network
+  * allocated by libdnp3hammer
+  * written to by the kernel via syscalls from libproxy
+  * read by libhammer (parsing link-layer frames)
+  * read by libdnp3hammer (to copy into context buffer)
+* "Context" buffer
+  * contains link-layer frames associated with a specific link-layer address pair
+  * allocated by libdnp3hammer
+  * written to by libdnp3hammer (copied direct from input buffer)
+  * read by kernel (during output) via syscalls from libproxy
+* intermediate parse results
+  * allocated during parsing by libhammer
+  * written to by libhammer
+  * may be written by libdnp3hammer? (semantic actions)
+  * read by libdnp3hammer and libhammer(?)
+* final parse results (protocol structs)
+  * DNP3-specific types (`DNP_*`)
+  * allocated during parsing (indirectly) by libhammer via actions from libdnp3hammer
+  * written to by libdnp3hammer (semantic actions)
+  * may be written to by libhammer? (initialization, ...)
+  * read by libdnp3hammer for pretty-printing
+  * may be read by libproxy during callbacks?
+* pretty-printed representations
+  * allocated by libdnp3hammer
+  * written to by libdnp3hammer
+  * read by kernel or libproxy for diagnostic output
